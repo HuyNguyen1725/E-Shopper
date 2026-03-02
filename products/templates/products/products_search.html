@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="col-sm-9 padding-right">
+				<div class="features_items"><!--features_items-->
+						<h2 class="title text-center">Features Items</h2>
+						<form action="{% url 'products_search' %}" method="GET">
+						{% csrf_token %}
+						<div style="display: flex;">
+							{{ form.name }}
+							{{ form.price }}
+							{{ form.category }}
+							{{ form.brand }}
+						</div>
+						<button type="submit" class="btn btn-primary">Search</button>
+					</form>
+					<div class="paginator-area" style="clear: both;">
+						<div class="row prd_search">
+						{% for product in page_obj %}
+							<div class="col-sm-4">
+								<div class="product-image-wrapper">
+									<div class="single-products">
+											<div class="productinfo text-center">
+												<img src="/media/products/{{ product.images.0 }}" alt="" />
+												<h2>${{ product.price }}</h2>
+												<p>{{ product.productname }}</p>
+												<a href="" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</a>
+											</div>
+											<div class="product-overlay">
+												<div class="overlay-content">
+													<input type="hidden" id="/media/products/{{ product.images.0 }}">
+													<a href="{% url 'product_detail' product.id %}" class="btn btn-default detail-product"><i class="fa fa-info-circle"></i>Detail</a>
+													<h2 id="prd_price">${{ product.price }}</h2>
+													<p id="prd_name">{{ product.productname }}</p>
+													<a href="" data-id="{{ product.id }}" id="add-to-cart" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</a>
+												</div>
+											</div>
+									</div>
+									<div class="choose">
+										<ul class="nav nav-pills nav-justified">
+											<li><a href="#"><i class="fa fa-plus-square"></i>Add to wishlist</a></li>
+											<li><a href="#"><i class="fa fa-plus-square"></i>Add to compare</a></li>
+								
+										</ul>
+									</div>
+								</div>
+							</div>
+					
+						{% endfor %}
+						</div>
+						{% if page_obj.has_previous %}
+							<a href="?page=1">First</a>
+							<a href="?page={{ page_obj.previous_page_number }}"><</a>
+						{% endif %}
+
+						{% for num in paginator.page_range %}
+							{% if page_obj.number == num %}
+							{% elif num > page_obj.number|add:'-2' and num < page_obj.number|add:'2' %}
+								<a href="?page={{ num }}">{{ num }}</a>
+							{% endif %}
+						{% endfor %}
+
+						{% if page_obj.has_next %}
+							<a href="?page={{ page_obj.next_page_number }}">></a>
+							<a href="?page={{ paginator.num_pages }}">Last</a>
+						{% endif %}
+					</div>	
+					</div><!--features_items-->
+</div>
+{% endblock %}

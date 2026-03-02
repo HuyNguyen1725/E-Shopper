@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="col-sm-9">
+    <form action="" method="POST" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {{ form.media }}
+        <div>
+            <label class="form-label" for="">Tiêu đề</label>
+            {{ form.title }}
+            {% if form.title.errors %}
+                {{ form.title.errors }}
+            {% endif %}
+        </div>
+        <div>
+            <label class="form-label" for="">Hình ảnh</label>
+            {{ form.image }}
+            {% if form.image.errors %}
+                {{ form.image.errors }}
+            {% endif %}
+        </div>
+        <div>
+            <label class="form-label" for="">Mô tả</label>
+            {{ form.description }}
+            {% if form.description.errors %}
+                {{ form.description.errors }}
+            {% endif %}
+        </div>
+        <div>
+            <label class="form-label" for="">Nội dung</label>
+            {{ form.content }}
+            {% if form.content.errors %}
+                {{ form.content.errors }}
+            {% endif %}
+        </div>
+        <button class="btn btn-outline-primary mt-3">Tạo bài viết</button>
+    </form>
+</div>
+{% endblock %}

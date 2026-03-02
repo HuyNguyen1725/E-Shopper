@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Đặt hàng thành công</title>
+</head>
+<body>
+	<table style="border: solid gray 1px; border-collapse: collapse; width: 994px;">
+					<thead style="height: 50px;">
+						
+							<tr style="border-bottom: solid gray 0.5px; background-color: orange; color: whitesmoke;">
+								<th><p>Item</p></th>
+								<th><p>Name</p></th>
+								<th><p>Price</p></th>
+								<th><p>Quantity</p></th>
+								<th><p>Total</p></th>
+							</tr>
+						
+					</thead>
+					{% for key, value in products.items %}
+					<tbody>
+                            <tr style="border-top: solid gray 0.5px;">
+                                <td>
+                                    <img style="width: 100px;" src="cid:{{ key }}" alt="">
+                                </td>
+                                <td>
+                                    <h4 style="margin-left: 115px;">{{ value.productname }}</h4>
+                                    <p style="margin-left: 115px;">Web ID: {{ key }}</p>
+                                </td>
+                                <td>
+                                    <p style="margin-left: 105px;">${{ value.price }}</p>
+                                </td>
+                                <td>
+                                    <p style="margin-left: 45px;">{{ value.qty }}</p>
+                                </td>
+                                <td>
+                                    <p style="font-family: Arial, sans-serif; font-size: 20px; color: orange; margin-left: 172px;">${{ value.total_price }}</p>
+                                </td>
+                            </tr>
+						{% endfor %}
+						
+						<tr style="border-top: solid gray 0.5px;">
+							<td colspan="4"></td>
+							<td colspan="2" style="margin-left: 20px; padding-left: 85px;">
+								<table style="border-collapse: collapse;">
+									<tr>
+										<td><p>Cart Sub Total</p></td>
+										<td><p style="margin-left: 40px;">${{ cart_sub_total }}</p></td>
+									</tr>
+									<tr>
+										<td><p>Exo Tax</p></td>
+										<td><p style="margin-left: 40px;">$2</p></td>
+									</tr>
+									<tr>
+										<td><p>Shipping Cost</p></td>
+										<td><p style="margin-left: 40px;">Free</p></td>										
+									</tr>
+									<tr style="border-top: solid gray 0.5px;">
+										<td><p>Total</p></td>
+										<td><p style="margin-left: 40px; font-weight: bold; font-size: 18px; color: orange;">${{ cart_sub_total_tax }}</p></td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+</body>
+</html>

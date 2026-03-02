@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block menuLeft %}{% endblock %}
+{% block content %}
+<section>
+		<div class="container">
+			<div class="row">
+				<div class="col-sm-3">
+					<div class="left-sidebar">
+						<h2>Account</h2>
+						<div class="panel-group category-products" id="accordian"><!--category-productsr-->
+							
+                            
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="#">account</a></h4>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="{% url 'my_product' %}">My product</a></h4>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="{% url 'create_product' %}">create product</a></h4>
+								</div>
+							</div>
+						</div><!--/category-products-->
+					
+						
+					</div>
+				</div>
+				<div class="col-sm-9">
+					<div class="blog-post-area">
+						<h2 class="title text-center">Create products</h2>
+						 <div class="signup-form"><!--sign up form-->
+						<h2>Create Products!</h2>
+						<form method="POST" id="productAjax" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div>
+							<label for="" class="form-label">Product name: </label>
+                            {{ form.productname }}
+                            </div>
+
+                            <div>
+                            <label for="" class="form-label">Price: </label>
+                            {{ form.price }}
+                            </div>
+
+                            <div>
+                            <label for="" class="form-label">Category text: </label>
+                            {{ form.categorytext }}
+                            </div>
+
+							<div>
+                            <label for="" class="form-label">Category choice: </label>
+                            {{ form.categorychoice }}
+                            </div>
+                            <div>
+                                <label for="" class="form-label">Brand text: </label>
+                                {{ form.brandtext }}
+                            </div>
+
+							<div>
+                            <label for="" class="form-label">Brand choice: </label>
+                            {{ form.brandchoice }}
+                            </div>
+                            <div>
+                            <label for="" class="form-label">Images: </label>
+                            <input type="file" name="images" multiple>
+                            <small class="multiple-img-error" style="color: red;">{{ errors.images }}</small>
+                            </div>
+                            <div>
+                            <label for="" class="form-label">Detail: </label>
+                            {{ form.detail }}
+                            </div>
+							<button type="submit" class="btn btn-default">Tạo</button>
+						</form>
+					</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+    
+{% endblock %}

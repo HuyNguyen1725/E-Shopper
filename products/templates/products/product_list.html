@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block menuLeft %}
+<div class="col-sm-3">
+					<div class="left-sidebar">
+						<h2>Account</h2>
+						<div class="panel-group category-products" id="accordian"><!--category-productsr-->
+							
+							
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="{% url 'account' %}">account</a></h4>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="{% url 'my_product' %}">My product</a></h4>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="{% url 'create_product' %}">create product</a></h4>
+								</div>
+							</div>
+						</div><!--/category-products-->
+					
+						
+					</div>
+				</div>
+{% endblock %}
+{% block content %}
+<section>
+		<div class="container">
+			<div class="row">
+				<div class="col-sm-9">
+					<div class="table-responsive cart_info">
+						<table class="table table-condensed">
+							<thead>
+								<tr class="cart_menu">
+									<td class="image">image</td>
+									<td class="description">name</td>
+									<td class="price">price</td>
+									
+									<td class="total">action</td>
+									
+								</tr>
+							</thead>
+							<tbody>
+								{% for product in products %}
+								
+								<tr>
+									<td class="cart_product">
+										<a href=""><img style="width: 100px;" src="/media/products/{{ product.images.0 }}" alt=""></a>
+									</td>
+									<td class="cart_description">
+										<h4><a href="">{{ product.productname }}</a></h4>
+									</td>
+									<td class="cart_price">
+										<p>${{ product.price }}</p>
+									</td>
+									
+									<td class="my_cart_total">
+										<a href="{% url 'edit_product' product.id %}">edit</a>
+										<input type="hidden" id="{{ product.id }}">
+										<a class="delete_my_product" href="{% url 'delete_product' product.id %}">delete</a>
+									</td>
+								</tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+
+
+							
+{% endblock %}

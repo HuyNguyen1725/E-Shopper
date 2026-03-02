@@ -1,0 +1,114 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>
+      {% if not request.session.user_id %}Login |{% endif %} E-Shopper
+    </title>
+    <link href="{% static 'global/css/bootstrap.min.css' %}" rel="stylesheet" />
+    <link
+      href="{% static 'global/css/font-awesome.min.css' %}"
+      rel="stylesheet"
+    />
+    <link href="{% static 'global/css/prettyPhoto.css' %}" rel="stylesheet" />
+    <link href="{% static 'global/css/price-range.css' %}" rel="stylesheet" />
+    <link href="{% static 'global/css/animate.css' %}" rel="stylesheet" />
+    <link href="{% static 'global/css/main.css' %}" rel="stylesheet" />
+    <link href="{% static 'global/css/responsive.css' %}" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'global/rate/css/rate.css' %}" />
+
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.js"></script>
+      <script src="js/respond.min.js"></script>
+    <![endif]-->
+    <link rel="shortcut icon" href="images/ico/favicon.ico" />
+    <link
+      rel="apple-touch-icon-precomposed"
+      sizes="144x144"
+      href="images/ico/apple-touch-icon-144-precomposed.png"
+    />
+    <link
+      rel="apple-touch-icon-precomposed"
+      sizes="114x114"
+      href="images/ico/apple-touch-icon-114-precomposed.png"
+    />
+    <link
+      rel="apple-touch-icon-precomposed"
+      sizes="72x72"
+      href="images/ico/apple-touch-icon-72-precomposed.png"
+    />
+    <link
+      rel="apple-touch-icon-precomposed"
+      href="images/ico/apple-touch-icon-57-precomposed.png"
+    /></head
+  ><!--/head-->
+
+  <body>
+    <header>{% include 'header.html' %}</header>
+    <main class="container">
+      <div class="row">
+      {% block slider %}{% endblock %}
+      {% block menuLeft %}
+        {% include 'menuLeft.html' %}
+      {% endblock %}
+      {% block content %}{% endblock %}
+      </div>
+    </main>
+    <footer>{% include 'footer.html' %}</footer>
+
+    <script src="{% static 'global/js/jquery.js' %}"></script>
+    <script src="{% static 'global/js/price-range.js' %}"></script>
+    <script src="{% static 'global/js/jquery.scrollUp.min.js' %}"></script>
+    <script src="{% static 'global/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'global/js/jquery.prettyPhoto.js' %}"></script>
+    <script src="{% static 'global/js/main.js' %}"></script>
+    <script>
+      function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== "") {
+          const cookies = document.cookie.split(";");
+          for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === name + "=") {
+              cookieValue = decodeURIComponent(
+                cookie.substring(name.length + 1),
+              );
+              break;
+            }
+          }
+        }
+        return cookieValue;
+      }
+      window.getCookie = getCookie;
+      window.LOGIN_URL = "{% url 'login' %}"
+      window.USER_ID = "{{ request.user.id }}"
+      window.IS_AUTHENTICATED = "{{ user.is_authenticated }}" 
+      window.BLOG_ID = "{{ blog.id }}"
+      window.LOG_OUT_URL = "{% url 'logout' %}";
+      window.PRODUCT_SEARCH_URL = "{% url 'products_search' %}";
+      window.CREATE_PRODUCT_URL = "{% url 'create_product' %}";
+      window.CART_URL = "{% url 'cart' %}";
+      window.ORDER_URL = "{% url 'order' %}";
+      window.CHECKOUT_URL = "{% url 'checkout' %}"
+      window.HOME_URL = "{% url 'home' %}"
+      window.RATE_URL = "{% url 'detail_rate' %}"
+    </script>
+    <script src="{% static 'global/js/ajax/ratingStar.js' %}"></script>
+    <script src="{% static 'global/js/ajax/comment.js' %}"></script>
+    <script src="{% static 'global/js/ajax/createProduct.js' %}"></script>
+    <script src="{% static 'global/js/ajax/addToCart.js' %}"></script>
+    <script src="{% static 'global/js/ajax/deleteCart.js' %}"></script>
+    <script src="{% static 'global/js/ajax/keepCart.js' %}"></script>
+    <script src="{% static 'global/js/ajax/cartQtyUp.js' %}"></script>
+    <script src="{% static 'global/js/ajax/cartQtyDown.js' %}"></script>
+    <script src="{% static 'global/js/ajax/deleteMyProduct.js' %}"></script>
+    <script src="{% static 'global/js/ajax/reloadCart.js' %}"></script>
+    <script src="{% static 'global/js/ajax/findProductInPrice.js' %}"></script>
+    <script src="{% static 'global/js/ajax/logout.js' %}"></script>
+    <script src="{% static 'global/js/ajax/checkout.js' %}"></script>
+  </body>
+</html>

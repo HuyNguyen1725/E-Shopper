@@ -1,0 +1,65 @@
+{% load static %}
+
+    <div class="signup-form"><!--sign up form-->
+						<h2>New User Signup!</h2>
+						<form method="POST" enctype="multipart/form-data" novalidate>
+                            {% csrf_token %}
+							<div>
+                                <label for="" class="form-label">Username:</label>
+                                {{ form.username }}
+                                {% if form.username.errors %}
+                                    <small style="color: red;">{{ form.username.errors }}</small>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <label for="" class="form-label">Email address:</label>
+                                {{ form.email }}
+                                {% if form.email.errors %}
+                                    <small style="color: red;">{{ form.email.errors }}</small>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <label for="" class="form-label">Password:</label>
+                                {{ form.password }}
+                                {% if form.password.errors %}
+                                    <small style="color: red;">{{ form.password.errors }}</small>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <label for="" class="form-label">Confirm password:</label>
+                                {{ form.confirm_password }}
+                                {% if form.confirm_password.errors %}
+                                    <small style="color: red;">{{ form.confirm_password.errors }}</small>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <label for="" class="form-label">Avatar:</label>
+                                {{ form.avatar }}
+                                {% if form.avatar.errors %}
+                                    <small style="color: red;">{{ form.avatar.errors }}</small>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <label for="" class="form-label">First name:</label>
+                                {{ form.first_name }}
+                                {% if form.first_name.errors %}
+                                    <small style="color: red;">{{ form.first_name.errors }}</small>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <label for="" class="form-label">Last name:</label>
+                                {{ form.last_name }}
+                                {% if form.last_name.errors %}
+                                    <small style="color: red;">{{ form.last_name.errors }}</small>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <label for="" class="form-label">Id country:</label>
+                                {{ form.id_country }}
+                                {% if form.id_country.errors %}
+                                    <small style="color: red;">{{ form.id_country.errors }}</small>
+                                {% endif %}
+                            </div>
+							<button type="submit" class="btn btn-default">Signup</button>
+						</form>
+					</div><!--/sign up form-->
